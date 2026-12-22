@@ -1,0 +1,655 @@
+{
+  "backtest": {
+    "reproduced": {
+      "Basic Markowitz (MinVar)": {
+        "Average Annual Return": 0.10651129598807954,
+        "Annualized Volatility": 0.12883445691655268,
+        "Annualized Sharpe Ratio": 0.6714919134103522,
+        "Cumulative Return": 0.6224269298017227,
+        "Max Drawdown": -0.1607979661029179
+      },
+      "Markowitz (Constrained)": {
+        "Average Annual Return": 0.37467896047555715,
+        "Annualized Volatility": 0.28250225103818266,
+        "Annualized Sharpe Ratio": 1.2554907409485354,
+        "Cumulative Return": 4.205176752570612,
+        "Max Drawdown": -0.2648842518314181
+      },
+      "Equal Weight": {
+        "Average Annual Return": 0.2511197632082472,
+        "Annualized Volatility": 0.21590013044319226,
+        "Annualized Sharpe Ratio": 1.0704938562742534,
+        "Cumulative Return": 2.07267649886986,
+        "Max Drawdown": -0.28690974404929964
+      }
+    },
+    "max_abs_diff": 5.247429387900127e-06
+  },
+  "regimes": {
+    "reproduced": {
+      "2020-2021: Pandemic Bull Run": {
+        "Basic Markowitz (MinVar)": {
+          "first_day": "2021-01-04",
+          "total_return": 0.17278034860065872,
+          "max_drawdown": -0.09226404959210759,
+          "volatility": 0.12022443161671721
+        },
+        "Markowitz (Constrained)": {
+          "first_day": "2021-01-04",
+          "total_return": 0.5724897290729227,
+          "max_drawdown": -0.2007561554372656,
+          "volatility": 0.2864951447097678
+        },
+        "Equal Weight": {
+          "first_day": "2021-01-04",
+          "total_return": 0.28404598715809004,
+          "max_drawdown": -0.09717009875890786,
+          "volatility": 0.18430510331671882
+        }
+      },
+      "2022: Fed Rate Hike Bear": {
+        "Basic Markowitz (MinVar)": {
+          "first_day": "2022-01-03",
+          "total_return": 0.03482772143676671,
+          "max_drawdown": -0.14328735566362966,
+          "volatility": 0.1654858850651876
+        },
+        "Markowitz (Constrained)": {
+          "first_day": "2022-01-03",
+          "total_return": -0.052572729089569115,
+          "max_drawdown": -0.2648842518314192,
+          "volatility": 0.2644375114931307
+        },
+        "Equal Weight": {
+          "first_day": "2022-01-03",
+          "total_return": -0.21801358212171684,
+          "max_drawdown": -0.2820626881034114,
+          "volatility": 0.301167533973813
+        }
+      },
+      "2023-2024: AI Boom Recovery": {
+        "Basic Markowitz (MinVar)": {
+          "first_day": "2023-01-03",
+          "total_return": 0.08054453154388863,
+          "max_drawdown": -0.13801214175603735,
+          "volatility": 0.10277598259942099
+        },
+        "Markowitz (Constrained)": {
+          "first_day": "2023-01-03",
+          "total_return": 1.7148821499279956,
+          "max_drawdown": -0.1904162760747634,
+          "volatility": 0.2868030355523487
+        },
+        "Equal Weight": {
+          "first_day": "2023-01-03",
+          "total_return": 1.3144998289680623,
+          "max_drawdown": -0.13685073610932608,
+          "volatility": 0.17167875290943238
+        }
+      }
+    },
+    "max_abs_diff": 4.926389067391734e-05
+  },
+  "hybrid": {
+    "reproduced": {
+      "60": {
+        "Average Annual Return": 0.2565094549530307,
+        "Annualized Volatility": 0.23336253846308838,
+        "Annualized Sharpe Ratio": 1.0134850970968508,
+        "Cumulative Return": 2.095723167585067,
+        "Max Drawdown": -0.25821540887276756,
+        "switches": 61
+      },
+      "120": {
+        "Average Annual Return": 0.3057053044251323,
+        "Annualized Volatility": 0.24324781344942265,
+        "Annualized Sharpe Ratio": 1.17454418345486,
+        "Cumulative Return": 2.898710105274926,
+        "Max Drawdown": -0.2834518154274529,
+        "switches": 37
+      },
+      "200": {
+        "Average Annual Return": 0.2947352939483622,
+        "Annualized Volatility": 0.24713641262128866,
+        "Annualized Sharpe Ratio": 1.111674686195943,
+        "Cumulative Return": 2.6768003017635915,
+        "Max Drawdown": -0.2663274347580167,
+        "switches": 27
+      }
+    },
+    "max_abs_diff": 6.894725073980368e-06
+  },
+  "monte_carlo": {
+    "window": [
+      "2025-09-30",
+      "2025-12-11"
+    ],
+    "n_days": 52,
+    "weights": {
+      "AAPL": 0.0,
+      "BRK-B": 0.0,
+      "COP": 0.0,
+      "JNJ": 0.09999999999999999,
+      "KO": 0.0,
+      "NVDA": 0.3,
+      "PLTR": 0.3,
+      "PYPL": 0.0,
+      "TSM": 0.3
+    },
+    "final": {
+      "GBM": {
+        "expected": 121.24057379433745,
+        "std": 27.8910654744755,
+        "q05": 81.73923012765239,
+        "q01": 70.53839316307962,
+        "cvar05": 75.27549537951356,
+        "prob_loss": 23.32,
+        "skew": 0.7314689779068311,
+        "excess_kurtosis": 0.8300509733370935
+      },
+      "Bootstrap": {
+        "expected": 120.8724156614903,
+        "std": 27.015883162175975,
+        "q05": 81.74281284652628,
+        "q01": 70.23119071722962,
+        "cvar05": 74.36858342418249,
+        "prob_loss": 22.38,
+        "skew": 0.6400828257175272,
+        "excess_kurtosis": 0.6878227316715302
+      },
+      "t-dist": {
+        "expected": 121.03293791996488,
+        "std": 28.049447546360735,
+        "q05": 80.65309571991254,
+        "q01": 69.0885050423872,
+        "cvar05": 73.66812380977368,
+        "prob_loss": 23.56,
+        "skew": 0.6812005299245577,
+        "excess_kurtosis": 0.724976148101812
+      },
+      "GARCH": {
+        "expected": 121.00963472068233,
+        "std": 28.219970322517533,
+        "q05": 81.47229593777168,
+        "q01": 69.69241908740534,
+        "cvar05": 73.60901909673228,
+        "prob_loss": 23.419999999999998,
+        "skew": 0.8316871498850165,
+        "excess_kurtosis": 1.7113302843741094
+      }
+    },
+    "first_garch_attempt": {
+      "expected": 120.76736915795789,
+      "std": 19.10100621089547,
+      "q05": 92.26804173113058,
+      "q01": 83.18400383079558,
+      "cvar05": 86.70856221170179,
+      "prob_loss": 13.58,
+      "skew": 0.48751587905669824,
+      "excess_kurtosis": 0.4031765390795865,
+      "errors": [
+        "TypeError: 'NoneType' object is not subscriptable"
+      ],
+      "n_assets_failed": 9
+    },
+    "garch_alone": {
+      "expected": 121.38474068738998,
+      "std": 31.216955061189086,
+      "q05": 82.28242602831584,
+      "q01": 68.75812744287904,
+      "cvar05": 74.62684198702776,
+      "prob_loss": 23.34,
+      "skew": 6.320851323384424,
+      "excess_kurtosis": 165.25443634279242
+    },
+    "garch_params": [
+      {
+        "ticker": "AAPL",
+        "omega": 0.5652413048389865,
+        "alpha": 0.7986638261193392,
+        "beta": 0.032479990296555614,
+        "last_vol": 0.8835473331107667,
+        "mean": 0.1792383894849873,
+        "n_obs": 52
+      },
+      {
+        "ticker": "BRK-B",
+        "omega": 0.05683728395321668,
+        "alpha": 2.4692323383228386e-13,
+        "beta": 0.9288829529717681,
+        "last_vol": 0.8922627425298051,
+        "mean": -0.009435048030873028,
+        "n_obs": 52
+      },
+      {
+        "ticker": "COP",
+        "omega": 2.5701392909213734,
+        "alpha": 0.005374313762026475,
+        "beta": 6.48769620027179e-12,
+        "last_vol": 1.6242667277703309,
+        "mean": 0.047892074023574475,
+        "n_obs": 52
+      },
+      {
+        "ticker": "JNJ",
+        "omega": 0.009600459776092833,
+        "alpha": 0.0,
+        "beta": 1.0,
+        "last_vol": 1.098861882540907,
+        "mean": 0.2964519593873138,
+        "n_obs": 52
+      },
+      {
+        "ticker": "KO",
+        "omega": 0.1987607249546521,
+        "alpha": 0.0,
+        "beta": 0.8384690889584869,
+        "last_vol": 1.109267687770132,
+        "mean": 0.10679064232167211,
+        "n_obs": 52
+      },
+      {
+        "ticker": "NVDA",
+        "omega": 1.038370019181422,
+        "alpha": 0.4622325552391544,
+        "beta": 0.41282788123230846,
+        "last_vol": 1.5169299617886771,
+        "mean": 0.01730955722950845,
+        "n_obs": 52
+      },
+      {
+        "ticker": "PLTR",
+        "omega": 1.6118679097780786,
+        "alpha": 0.09940790692249439,
+        "beta": 0.7422596038694341,
+        "last_vol": 2.8135544988898737,
+        "mean": 0.1446082993338416,
+        "n_obs": 52
+      },
+      {
+        "ticker": "PYPL",
+        "omega": 6.039420778506067e-08,
+        "alpha": 0.0,
+        "beta": 0.9797532142408973,
+        "last_vol": 1.685441218255318,
+        "mean": -0.1990253371220601,
+        "n_obs": 52
+      },
+      {
+        "ticker": "TSM",
+        "omega": 1.1011468661644424,
+        "alpha": 0.29478277078317827,
+        "beta": 0.4785506845890982,
+        "last_vol": 1.9004437739752236,
+        "mean": 0.24173686784125767,
+        "n_obs": 52
+      }
+    ],
+    "max_abs_diff_tables": 0.0047406873899831226,
+    "max_abs_diff_garch_params": 0.00026072495465209733
+  },
+  "reported_by_notebook": {
+    "backtest": {
+      "Basic Markowitz (MinVar)": {
+        "Average Annual Return": 0.106511,
+        "Annualized Volatility": 0.128834,
+        "Annualized Sharpe Ratio": 0.671493,
+        "Cumulative Return": 0.622428,
+        "Max Drawdown": -0.160797
+      },
+      "Markowitz (Constrained)": {
+        "Average Annual Return": 0.374679,
+        "Annualized Volatility": 0.282502,
+        "Annualized Sharpe Ratio": 1.255491,
+        "Cumulative Return": 4.205182,
+        "Max Drawdown": -0.264884
+      },
+      "Equal Weight": {
+        "Average Annual Return": 0.25112,
+        "Annualized Volatility": 0.2159,
+        "Annualized Sharpe Ratio": 1.070494,
+        "Cumulative Return": 2.072677,
+        "Max Drawdown": -0.28691
+      }
+    },
+    "regimes": {
+      "2020-2021: Pandemic Bull Run": {
+        "Basic Markowitz (MinVar)": [
+          0.1728,
+          -0.0923,
+          0.1202
+        ],
+        "Markowitz (Constrained)": [
+          0.5725,
+          -0.2008,
+          0.2865
+        ],
+        "Equal Weight": [
+          0.284,
+          -0.0972,
+          0.1843
+        ]
+      },
+      "2022: Fed Rate Hike Bear": {
+        "Basic Markowitz (MinVar)": [
+          0.0348,
+          -0.1433,
+          0.1655
+        ],
+        "Markowitz (Constrained)": [
+          -0.0526,
+          -0.2649,
+          0.2644
+        ],
+        "Equal Weight": [
+          -0.218,
+          -0.2821,
+          0.3012
+        ]
+      },
+      "2023-2024: AI Boom Recovery": {
+        "Basic Markowitz (MinVar)": [
+          0.0805,
+          -0.138,
+          0.1028
+        ],
+        "Markowitz (Constrained)": [
+          1.7149,
+          -0.1904,
+          0.2868
+        ],
+        "Equal Weight": [
+          1.3145,
+          -0.1369,
+          0.1717
+        ]
+      }
+    },
+    "hybrid": {
+      "60": {
+        "Average Annual Return": 0.25651,
+        "Annualized Volatility": 0.233363,
+        "Annualized Sharpe Ratio": 1.013486,
+        "Cumulative Return": 2.095726,
+        "Max Drawdown": -0.258216
+      },
+      "120": {
+        "Average Annual Return": 0.305706,
+        "Annualized Volatility": 0.243248,
+        "Annualized Sharpe Ratio": 1.174546,
+        "Cumulative Return": 2.898717,
+        "Max Drawdown": -0.283452
+      },
+      "200": {
+        "Average Annual Return": 0.294736,
+        "Annualized Volatility": 0.247136,
+        "Annualized Sharpe Ratio": 1.111676,
+        "Cumulative Return": 2.676806,
+        "Max Drawdown": -0.266327
+      }
+    },
+    "monte_carlo": {
+      "GBM": [
+        121.24,
+        27.89,
+        81.74,
+        70.54,
+        75.28,
+        23.32
+      ],
+      "Bootstrap": [
+        120.87,
+        27.02,
+        81.74,
+        70.23,
+        74.37,
+        22.38
+      ],
+      "t-dist": [
+        121.03,
+        28.05,
+        80.65,
+        69.09,
+        73.67,
+        23.56
+      ],
+      "GARCH": [
+        121.01,
+        28.22,
+        81.47,
+        69.69,
+        73.61,
+        23.42
+      ]
+    },
+    "first_garch_attempt": [
+      120.77,
+      19.1,
+      92.27,
+      83.18,
+      86.71,
+      13.58
+    ],
+    "garch_alone": [
+      121.38,
+      31.22,
+      82.28,
+      68.76,
+      74.63,
+      23.34
+    ],
+    "garch_params": {
+      "AAPL": [
+        0.5652,
+        0.7986,
+        0.0325,
+        0.8835
+      ],
+      "BRK-B": [
+        0.0568,
+        0.0,
+        0.9289,
+        0.8923
+      ],
+      "COP": [
+        2.5701,
+        0.0054,
+        0.0,
+        1.6243
+      ],
+      "JNJ": [
+        0.0096,
+        0.0,
+        1.0,
+        1.0989
+      ],
+      "KO": [
+        0.1985,
+        0.0,
+        0.8386,
+        1.1092
+      ],
+      "NVDA": [
+        1.0384,
+        0.4622,
+        0.4128,
+        1.5169
+      ],
+      "PLTR": [
+        1.6119,
+        0.0994,
+        0.7423,
+        2.8136
+      ],
+      "PYPL": [
+        0.0,
+        0.0,
+        0.9798,
+        1.6855
+      ],
+      "TSM": [
+        1.1012,
+        0.2948,
+        0.4785,
+        1.9004
+      ]
+    }
+  },
+  "audit": {
+    "data": {
+      "first_return_after_global_dropna": "2020-10-01",
+      "trading_days_dropped": 440,
+      "first_day_traded": "2021-01-04",
+      "quarters_skipped": [
+        {
+          "test_start": "2020-04-01",
+          "error": "Quadratic form matrices must be symmetric/Hermitian."
+        },
+        {
+          "test_start": "2020-07-01",
+          "error": "Quadratic form matrices must be symmetric/Hermitian."
+        },
+        {
+          "test_start": "2020-10-01",
+          "error": "Quadratic form matrices must be symmetric/Hermitian."
+        }
+      ],
+      "rows_in_first_training_window": 64,
+      "first_training_window": [
+        "2020-06-30",
+        "2020-12-31"
+      ]
+    },
+    "risk_free": {
+      "assumed": 0.02,
+      "tbill_average_over_notebook_sample": 0.032066771330676994,
+      "tbill_average_2023_2024": 0.04999627481936254
+    },
+    "monte_carlo_inputs": {
+      "window": [
+        "2025-09-30",
+        "2025-12-11"
+      ],
+      "n_days": 52,
+      "annualised_mean_of_held_stocks": {
+        "JNJ": 0.7470589376560306,
+        "NVDA": 0.04362008421836128,
+        "PLTR": 0.36441291432128087,
+        "TSM": 0.6091769069599694
+      },
+      "portfolio_annualised_mean": 0.37986886541548653
+    },
+    "garch_on_52_days": {
+      "aapl_alpha": 0.7986638261193392,
+      "aapl_fourth_moment_condition": 1.9665278578695427,
+      "fits_with_alpha_plus_beta_ge_0.999": [
+        "JNJ"
+      ],
+      "fits_with_beta_below_0.01": [
+        "COP"
+      ],
+      "fits_with_alpha_below_0.001": [
+        "BRK-B",
+        "JNJ",
+        "KO",
+        "PYPL"
+      ],
+      "cell12_max_final_value": 1053.4775717135756,
+      "cell12_excess_kurtosis": 165.25443634279242
+    }
+  },
+  "turnover_per_year": {
+    "daily": {
+      "MinVar": 3.530013994372786,
+      "Markowitz++": 6.2063368362478775,
+      "Equal weight": 3.5797112558646473
+    },
+    "quarterly": {
+      "MinVar": 1.7866192957389997,
+      "Markowitz++": 3.111130448322901,
+      "Equal weight": 0.7054464813617611
+    }
+  },
+  "steps": [
+    {
+      "step": "As submitted",
+      "start": "2021-01-04",
+      "MinVar": 0.6714919134103522,
+      "MinVar CAGR": 0.10316939198071373,
+      "MinVar max drawdown": -0.16079796610291797,
+      "Markowitz++": 1.2554907409485354,
+      "Markowitz++ CAGR": 0.3975383069881733,
+      "Markowitz++ max drawdown": -0.26488425183141817,
+      "Equal weight": 1.0704938562742534,
+      "Equal weight CAGR": 0.25578837968307133,
+      "Equal weight max drawdown": -0.2869097440492996,
+      "Hybrid (MA120)": 1.17454418345486,
+      "Hybrid (MA120) CAGR": 0.3179441389406681,
+      "Hybrid (MA120) max drawdown": -0.2834518154274529
+    },
+    {
+      "step": "+ backtest starts in 2020 Q2",
+      "start": "2020-04-01",
+      "MinVar": 0.926469293316377,
+      "MinVar CAGR": 0.1516364842326552,
+      "MinVar max drawdown": -0.16079794728676877,
+      "Markowitz++": 1.4324715499826703,
+      "Markowitz++ CAGR": 0.4646507591065079,
+      "Markowitz++ max drawdown": -0.26488425131329174,
+      "Equal weight": 1.3543128295956108,
+      "Equal weight CAGR": 0.34099012311971433,
+      "Equal weight max drawdown": -0.2869097440492995,
+      "Hybrid (MA120)": 1.282326909693549,
+      "Hybrid (MA120) CAGR": 0.3651198906637374,
+      "Hybrid (MA120) max drawdown": -0.2834518158464706
+    },
+    {
+      "step": "+ Sharpe against the T-bill rate",
+      "start": "2020-04-01",
+      "MinVar": 0.8699569979770454,
+      "MinVar CAGR": 0.1516364842326552,
+      "MinVar max drawdown": -0.16079794728676877,
+      "Markowitz++": 1.403668036721952,
+      "Markowitz++ CAGR": 0.4646507591065079,
+      "Markowitz++ max drawdown": -0.26488425131329174,
+      "Equal weight": 1.3178487820874851,
+      "Equal weight CAGR": 0.34099012311971433,
+      "Equal weight max drawdown": -0.2869097440492995,
+      "Hybrid (MA120)": 1.2504801749139831,
+      "Hybrid (MA120) CAGR": 0.3651198906637374,
+      "Hybrid (MA120) max drawdown": -0.2834518158464706
+    },
+    {
+      "step": "+ quarterly rebalancing",
+      "start": "2020-04-01",
+      "MinVar": 0.8693227446465395,
+      "MinVar CAGR": 0.15128126925835872,
+      "MinVar max drawdown": -0.16611789281155465,
+      "Markowitz++": 1.407844278648831,
+      "Markowitz++ CAGR": 0.4774869529017356,
+      "Markowitz++ max drawdown": -0.269925422454791,
+      "Equal weight": 1.3611065496063077,
+      "Equal weight CAGR": 0.3542863963989622,
+      "Equal weight max drawdown": -0.2786055209715851,
+      "Hybrid (MA120)": 1.2086523796619817,
+      "Hybrid (MA120) CAGR": 0.3620819586165618,
+      "Hybrid (MA120) max drawdown": -0.3085524183668379
+    },
+    {
+      "step": "+ 10 bp trading costs",
+      "start": "2020-04-01",
+      "MinVar": 0.8564724162449054,
+      "MinVar CAGR": 0.1492256706271171,
+      "MinVar max drawdown": -0.1680431990936807,
+      "Markowitz++": 1.396872648587204,
+      "Markowitz++ CAGR": 0.4728953836070777,
+      "Markowitz++ max drawdown": -0.27081343789418244,
+      "Equal weight": 1.357746658308432,
+      "Equal weight CAGR": 0.3533311824894976,
+      "Equal weight max drawdown": -0.2790252321128135,
+      "Hybrid (MA120)": 1.1630373086626495,
+      "Hybrid (MA120) CAGR": 0.345993951867138,
+      "Hybrid (MA120) max drawdown": -0.3162679067136911
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "days": 1689,
+  "first_day": "2020-04-01",
+  "kupiec_acceptance_rates": {
+    "0.95": [
+      0.04026050917702783,
+      0.06039076376554174
+    ],
+    "0.99": [
+      0.005920663114268798,
+      0.014801657785671996
+    ]
+  },
+  "fits": {
+    "fits": {
+      "garch": 237,
+      "ewma": 1
+    },
+    "garch_persistence_median": 0.9578955308996894,
+    "garch_fits_with_persistence_above_0.999": 7
+  },
+  "portfolios_passing_kupiec_and_cc": {
+    "0.95": {
+      "GARCH": 3,
+      "GARCH-t": 3,
+      "Historical": 2,
+      "Normal": 1,
+      "Student-t": 0
+    },
+    "0.99": {
+      "GARCH": 2,
+      "GARCH-t": 3,
+      "Historical": 2,
+      "Normal": 0,
+      "Student-t": 3
+    }
+  }
+}

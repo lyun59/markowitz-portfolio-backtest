@@ -1,0 +1,24 @@
+# Yahoo Finance data is downloaded and cached by the scripts, not redistributed
+/data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Editors / OS
+.DS_Store
+.vscode/
+.idea/
+
+*.log
+
+# Course material (the original notebook, slides, papers) is never published
+*.ipynb
+*.ppt
+*.pptx
+*.pdf

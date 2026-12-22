@@ -1,0 +1,172 @@
+{
+  "config": {
+    "gamma": 2.0,
+    "cap": 0.3,
+    "train_months": 6,
+    "cost_bps": 10.0,
+    "rebalance": "quarterly",
+    "first_test": "2020-04-01",
+    "exclude": [],
+    "min_train_days": 60
+  },
+  "first_day": "2020-04-01",
+  "last_day": "2026-12-18",
+  "hybrid_ma120": {
+    "window": 120,
+    "switches": 44,
+    "switches_per_year": 6.564831261101244,
+    "share_days_aggressive": 0.7880402605091771,
+    "switch_turnover_per_year": 9.050159604696493,
+    "switch_cost_per_year": 0.009050159604696493
+  },
+  "sharpe_differences": {
+    "Development (Apr 2020 \u2013 Dec 2025)": {
+      "Markowitz++ minus Equal weight": {
+        "diff": 0.03912599027877195,
+        "ci95": [
+          -0.46019481785501043,
+          0.5615516528132796
+        ],
+        "p_value": 0.8812
+      },
+      "Hybrid (MA120) minus Markowitz++": {
+        "diff": -0.23383533992455452,
+        "ci95": [
+          -0.5600625242883496,
+          0.0927365633738312
+        ],
+        "p_value": 0.16
+      },
+      "Markowitz++ minus SPY": {
+        "diff": 0.4221663290780354,
+        "ci95": [
+          -0.17838256993388438,
+          1.0140357153334763
+        ],
+        "p_value": 0.1684
+      }
+    },
+    "Holdout (Dec 2025 \u2013 Dec 2026)": {
+      "Markowitz++ minus Equal weight": {
+        "diff": -1.1297137161653363,
+        "ci95": [
+          -2.479468771883324,
+          0.13255831504579837
+        ],
+        "p_value": 0.094
+      },
+      "Hybrid (MA120) minus Markowitz++": {
+        "diff": -0.8316305388333778,
+        "ci95": [
+          -1.8623799105524772,
+          0.05765487926564698
+        ],
+        "p_value": 0.1044
+      },
+      "Markowitz++ minus SPY": {
+        "diff": -0.3970577286755048,
+        "ci95": [
+          -1.794431962647976,
+          0.9975235152905807
+        ],
+        "p_value": 0.553
+      }
+    }
+  },
+  "turnover_per_year": {
+    "MinVar": 1.792907783080346,
+    "Markowitz++": 3.200183781364558,
+    "Equal weight": 0.6651479538235178
+  },
+  "holdout_weights": {
+    "2026-01-02 00:00:00": {
+      "AAPL": 0.3,
+      "JNJ": 0.3,
+      "PLTR": 0.2068,
+      "TSM": 0.1932
+    },
+    "2026-04-01 00:00:00": {
+      "COP": 0.3,
+      "JNJ": 0.3,
+      "KO": 0.1,
+      "TSM": 0.3
+    },
+    "2026-07-01 00:00:00": {
+      "COP": 0.1391,
+      "JNJ": 0.3,
+      "KO": 0.2609,
+      "TSM": 0.3
+    },
+    "2026-10-01 00:00:00": {
+      "AAPL": 0.3,
+      "NVDA": 0.2686,
+      "PLTR": 0.1291,
+      "PYPL": 0.0023,
+      "TSM": 0.3
+    }
+  },
+  "universe_entry": {
+    "NVDA": "2020-04-01",
+    "PLTR": "2021-07-01",
+    "TSM": "2020-04-01",
+    "AAPL": "2020-04-01",
+    "PYPL": "2020-04-01",
+    "KO": "2020-04-01",
+    "JNJ": "2020-04-01",
+    "BRK-B": "2020-04-01",
+    "COP": "2020-04-01"
+  },
+  "holdout_stock_returns": {
+    "NVDA": -0.21640024968055904,
+    "PYPL": -0.0923417006196402,
+    "PLTR": 0.08915432333013729,
+    "BRK-B": 0.16198442232912202,
+    "TSM": 0.17751745030314825,
+    "AAPL": 0.219065217360775,
+    "JNJ": 0.23558298175796377,
+    "COP": 0.3808742601808979,
+    "KO": 0.385075589257307
+  },
+  "trend_overlay": {
+    "windows": 24,
+    "beats_markowitz_dev": 0,
+    "beats_markowitz_holdout": 0,
+    "best_dev_window": 250,
+    "best_dev_sharpe": 1.3349106941219657,
+    "chronological_pick": 250,
+    "chronological_pick_second_half": 1.373363238048143,
+    "markowitz_second_half": 1.455032127201667,
+    "minvar_second_half": 0.5033702677961926,
+    "ma120_dev": 1.1630373086626495,
+    "ma120_holdout": -0.9638413442737468,
+    "deflated_sharpe_best_window": 0.9945941164023199,
+    "reference_sharpes": {
+      "Development (Apr 2020 \u2013 Dec 2025)": {
+        "MinVar": 0.8564724162448599,
+        "Markowitz++": 1.396872648587204,
+        "Equal weight": 1.357746658308432
+      },
+      "Holdout (Dec 2025 \u2013 Dec 2026)": {
+        "MinVar": 1.4596598678466766,
+        "Markowitz++": -0.13221080544036898,
+        "Equal weight": 0.9975029107249674
+      }
+    }
+  },
+  "gamma_cap": {
+    "dev_rank_of_notebook_choice": 10,
+    "configs": 24,
+    "dev_range": [
+      1.0812452264991166,
+      1.6177457673753945
+    ],
+    "holdout_range": [
+      -1.015504254365602,
+      0.8445761709757565
+    ],
+    "holdout_positive": 13,
+    "equal_weight_dev": 1.357746658308432,
+    "dev_configs_beating_equal_weight": 14,
+    "holdout_configs_beating_equal_weight": 0
+  }
+}

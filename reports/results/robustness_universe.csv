@@ -1,0 +1,7 @@
+universe,portfolio,sharpe_dev,cagr_dev,sharpe_holdout,cagr_holdout
+all nine stocks,MinVar,0.856472,0.149226,1.45966,0.211417
+all nine stocks,Markowitz++,1.39687,0.472895,-0.132211,-0.0270662
+all nine stocks,Equal weight,1.35775,0.353331,0.997503,0.196349
+without NVDA and PLTR,MinVar,0.820554,0.14374,1.65443,0.243152
+without NVDA and PLTR,Markowitz++,1.02076,0.23104,0.969288,0.201591
+without NVDA and PLTR,Equal weight,1.0604,0.222999,1.52538,0.244406

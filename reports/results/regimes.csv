@@ -1,0 +1,26 @@
+regime,portfolio,total_return,max_drawdown,vol
+Apr 2020 – Dec 2021: pandemic rebound,MinVar,0.60742,-0.0925193,0.16426
+Apr 2020 – Dec 2021: pandemic rebound,Markowitz++,1.61741,-0.156139,0.280054
+Apr 2020 – Dec 2021: pandemic rebound,Equal weight,1.23284,-0.105966,0.215211
+Apr 2020 – Dec 2021: pandemic rebound,Hybrid (MA120),1.00114,-0.131784,0.248511
+Apr 2020 – Dec 2021: pandemic rebound,SPY,0.891031,-0.0944045,0.176161
+2022: rate hikes,MinVar,0.0268086,-0.145433,0.163633
+2022: rate hikes,Markowitz++,-0.047549,-0.263863,0.253608
+2022: rate hikes,Equal weight,-0.213793,-0.277404,0.28596
+2022: rate hikes,Hybrid (MA120),-0.0665259,-0.157784,0.176891
+2022: rate hikes,SPY,-0.181754,-0.244964,0.24243
+2023 – 2024: AI rally,MinVar,0.0753881,-0.140302,0.10215
+2023 – 2024: AI rally,Markowitz++,1.81401,-0.191089,0.297658
+2023 – 2024: AI rally,Equal weight,1.40925,-0.143072,0.179956
+2023 – 2024: AI rally,Hybrid (MA120),1.64493,-0.191089,0.290578
+2023 – 2024: AI rally,SPY,0.575765,-0.0997431,0.12811
+2025 (to 11 Dec),MinVar,0.242542,-0.110923,0.141671
+2025 (to 11 Dec),Markowitz++,0.289053,-0.270813,0.307651
+2025 (to 11 Dec),Equal weight,0.321155,-0.202251,0.225181
+2025 (to 11 Dec),Hybrid (MA120),0.0965058,-0.316268,0.288644
+2025 (to 11 Dec),SPY,0.186201,-0.187552,0.198702
+Holdout (12 Dec 2025 – 18 Dec 2026),MinVar,0.21511,-0.0967572,0.109856
+Holdout (12 Dec 2025 – 18 Dec 2026),Markowitz++,-0.0274899,-0.257836,0.252702
+Holdout (12 Dec 2025 – 18 Dec 2026),Equal weight,0.199758,-0.120002,0.153995
+Holdout (12 Dec 2025 – 18 Dec 2026),Hybrid (MA120),-0.176067,-0.324807,0.212872
+Holdout (12 Dec 2025 – 18 Dec 2026),SPY,0.0703232,-0.116187,0.157902
