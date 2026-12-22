@@ -93,7 +93,7 @@ Paired differences in Sharpe ratio, with 95% bootstrap intervals and two-sided p
 
 - **PLTR listed on 30 September 2020.** The rebuilt backtest admits a stock to a quarter's optimisation only once it has a return on every day of the six-month training window, so PLTR enters on 1 July 2021. The other eight stocks are in from the start.
 - **The data is not included,** because Yahoo's terms do not allow redistribution. `make data` downloads it into `data/raw/` and caches it.
-- **The universe was chosen with hindsight:** in late 2025, when NVDA and PLTR were already among the market's best performers (§9).
+- **The universe was chosen with hindsight:** in late 2025, after NVDA and PLTR had risen 28-fold and 20-fold since 2020 (§6, §9).
 
 ## 2. Auditing the course notebook
 
@@ -138,7 +138,7 @@ Each row adds one fix to the row above. Sharpe ratios, on the data the notebook 
 
 - **The start date (§2.3)** is the largest fix. It adds the three quarters of 2020 that the notebook skipped.
 - **The risk-free rate.** The notebook subtracted a fixed 2% a year. The T-bill averaged 3.2% over the notebook's sample, and 5.0% in 2023–2024.
-- **Rebalancing.** Applying fixed weights to each day's returns rebalances the portfolio to its target every day. The notebook neither stated this nor charged for it. It trades 6.2 times the portfolio's value a year for Markowitz++ and 3.6 times for equal weight. Quarterly buy-and-hold trades 3.1 and 0.7 times. Letting weights drift raises equal weight (winners are no longer sold every day) and lowers the Hybrid.
+- **Rebalancing.** Applying fixed weights to each day's returns rebalances the portfolio to its target every day. The notebook neither stated this nor charged for it. Daily rebalancing trades 6.2 times the portfolio's value a year for Markowitz++ and 3.6 times for equal weight. Quarterly buy-and-hold trades 3.1 and 0.7 times. Letting weights drift raises equal weight (winners are no longer sold every day) and lowers the Hybrid.
 - **Costs.** 10 bp per dollar traded, counting the first purchase from cash. The Hybrid also pays for each switch between its two portfolios (§5), so costs hurt it most.
 
 ### 2.3 What else the audit found
@@ -149,7 +149,7 @@ Each row adds one fix to the row above. Sharpe ratios, on the data the notebook 
 - **Solver accuracy.** cvxpy's default solver at that time, OSQP, stops at a loose tolerance. Its weights differ from the exact optimum by up to 0.1 percentage point. The rebuilt optimiser uses Clarabel, an interior-point solver, and checks the solution status.
 
 **The Monte Carlo projection**
-- **52 days of inputs.** All four models are estimated on the current quarter's returns: 30 September – 11 December 2025, 52 trading days. Annualised, those days give the portfolio a drift of 38% a year, with JNJ alone at 75%. Every model simulates that drift.
+- **52 days of inputs.** All four models are estimated on the returns since the last quarter end: 30 September – 11 December 2025, 52 trading days. Annualised, those days give the portfolio a drift of 38% a year, with JNJ alone at 75%. Every model simulates that drift.
 - **GARCH on 52 days is degenerate.** Of the nine fits:
   - AAPL has α = 0.80. Then 3α² + 2αβ + β² = 1.97 > 1, so its returns have no finite fourth moment.
   - JNJ has α + β = 1.00.
@@ -236,7 +236,7 @@ The notebook's Hybrid holds Markowitz++ while the equal-weight portfolio closed 
   - It switches 44 times, 6.6 times a year. The switches alone turn over 9 times the portfolio's value a year, which costs 0.9% a year at 10 bp.
   - It holds Markowitz++ on 79% of days.
   - Its Sharpe ratio is 1.16 in development and −0.96 in the holdout.
-- **Why it fails.** A trend signal steps out after a drop and steps back in late. On the 9 holdout days it was out, Markowitz++ gained 24.9% and MinVar 6.9%. The switches came in pairs: out on 31 March, back on 1 April; out on 26 June, back on 29 June; out on 23 November, back on 24 November. 23 November was Markowitz++'s best day of the year (+12.1%). The overlay stepped out again on 11 December and stayed out to the end of the sample.
+- **Why it fails.** A trend signal steps out after a drop, often just before a rebound. On the 9 holdout days it was out, Markowitz++ gained 24.9% and MinVar 6.9%. The switches came in pairs: out on 31 March, back on 1 April; out on 26 June, back on 29 June; out on 23 November, back on 24 November. 23 November was Markowitz++'s best day of the year (+12.1%). The overlay stepped out again on 11 December and stayed out to the end of the sample.
 
 ## 6. Robustness
 
@@ -251,7 +251,7 @@ The notebook's Hybrid holds Markowitz++ while the equal-weight portfolio closed 
 
 Quarterly portfolios barely notice costs; the Hybrid, with its switching, loses 0.23 between 0 and 50 bp.
 
-**Without the two biggest winners.** NVDA and PLTR were the stocks that made the development sample:
+**Without the two biggest winners.** Over the development sample NVDA grew 28-fold and PLTR 20-fold (from its listing). The next best, TSM, grew 7-fold.
 
 | | Development Sharpe | Development CAGR | Holdout Sharpe | Holdout CAGR |
 |---|---:|---:|---:|---:|
@@ -304,7 +304,7 @@ Source: [`var_backtest.csv`](reports/results/var_backtest.csv), which also holds
 - **Fat tails alone fix the 99% level but not the 95% level.** With constant volatility, the t model fails at 95% for all three portfolios. Markowitz++ has too many exceptions (107). For MinVar and equal weight the exceptions cluster: the independence test gives p = 0.02 and p < 0.001.
 - **Volatility clustering alone fixes the 95% level.** Normal GARCH passes at 95% for all three portfolios, but equal weight has 27 exceptions at 99%.
 - **Both together pass everywhere.** GARCH-t passes all six tests, and no portfolio ever enters the red zone. It also passes all six on the 256 holdout days alone. There, the constant-volatility models fail at 95% for MinVar and equal weight, mostly because their exceptions cluster.
-- **The GARCH fits behave on two years of data.** Of 238 quarterly fits, 237 converged and one (PLTR's first quarter) used EWMA. Median persistence (α + β) is 0.958, and 7 fits exceed 0.999.
+- **The GARCH fits are well behaved on two years of data.** Of 238 quarterly fits, 237 are GARCH. The other, PLTR's first quarter, had under 250 days of history and used EWMA. Median persistence (α + β) is 0.958, and 7 fits exceed 0.999.
 
 <p align="center"><img src="reports/figures/var_timeseries.png" width="92%"></p>
 
@@ -349,7 +349,7 @@ The rebuilt projection ([`risk.project`](src/mvport/risk.py)) makes the followin
 
 ## 9. Limitations and next steps
 
-- **Universe hindsight.** The nine stocks were picked in late 2025, after NVDA and PLTR had become two of the market's biggest winners. No backtest fix removes that bias. Without those two stocks the development edge disappears (§6). A fair test needs a universe fixed in advance, for example the index constituents at each rebalance date.
+- **Universe hindsight.** The nine stocks were picked in late 2025, after NVDA and PLTR had risen 28-fold and 20-fold since 2020. No backtest fix removes that bias. Without those two stocks the development edge disappears (§6). A fair test needs a universe fixed in advance, for example the index constituents at each rebalance date.
 - **One holdout year.** At 256 days, the holdout's Sharpe intervals are 3–4 wide. It shows that the development edge did not carry over, not that Markowitz++ is worse than equal weight.
 - **Estimation error is untreated.** Six-month sample means are noisy, and mean–variance optimisation amplifies their errors (DeMiguel, Garlappi and Uppal, 2009). The natural next steps are shrinkage of the covariance (Ledoit and Wolf, 2004), shrunk or factor-model means, and robust optimisation.
 - **Simple costs.** A flat 10 bp per dollar traded, with no market impact, taxes or borrowing. The portfolios are long-only.
