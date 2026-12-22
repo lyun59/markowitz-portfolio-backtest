@@ -168,7 +168,9 @@ Each row adds one fix to the row above. Sharpe ratios, on the data the notebook 
 - **Estimation.** μ and Σ are the sample mean and covariance of daily returns over the previous six months (`train_months` in [`backtest.Config`](src/mvport/backtest.py)).
 - **Optimisation** ([`src/mvport/optimize.py`](src/mvport/optimize.py)). These are the notebook's problems, solved exactly:
 
-  $$\text{MinVar: } \min_w \; w^\top \Sigma w \qquad \text{Markowitz++: } \max_w \; w^\top \mu - \gamma \, w^\top \Sigma w, \quad \gamma = 2$$
+  ```math
+  \text{MinVar: } \min_w \; w^\top \Sigma w \qquad \text{Markowitz++: } \max_w \; w^\top \mu - \gamma \, w^\top \Sigma w, \quad \gamma = 2
+  ```
 
   - Both are subject to $\sum_i w_i = 1$ and $w \ge 0$. Markowitz++ also has the cap $w \le 0.3$.
   - Scaling μ and Σ by 252 leaves the solution unchanged, so γ reads the same in daily or annual units.
